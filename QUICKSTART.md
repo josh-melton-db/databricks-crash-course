@@ -24,7 +24,7 @@ databricks workspace import setup_and_run.py /Users/your.email@company.com/iot_s
 ## Step 2: Run the Notebook
 
 1. Open the imported notebook
-2. Attach to a cluster with **ML Runtime 14.3+**
+2. Attach to **serverless** compute (or ML Runtime 14.3+ if serverless is unavailable)
 3. Click **Run All**
 4. Wait 3-5 minutes ☕
 
@@ -123,22 +123,20 @@ SCHEMA = 'my_custom_schema'  # Instead of auto-generated
 
 ## Next Steps
 
-📊 **Build Dashboards**: Create visualizations in Lakeview or SQL Dashboards
+📊 **AI/BI Dashboards**: Create visualizations on gold tables or metric views
 
-🤖 **Add ML Models**: Train predictive models on the silver layer features
+🤖 **Genie Agents**: Point Genie at metric views and ask natural-language questions in Genie One
+
+🛠️ **Lakeflow Designer**: Build a visual data prep (`*.designer.ipynb`) on `sensor_bronze`
 
 📈 **Add More Data**: Re-run data generation cells with different parameters
-
-🔍 **Explore Patterns**: Analyze temperature trends, defect correlations, factory performance
 
 ---
 
 ## Need More Details?
 
-- **Quick Start**: See `RUNME.md`
 - **Full Documentation**: See `README.md`
-- **What Changed**: See `CHANGES.md`
-- **Legacy Approach**: Check `legacy_notebooks/` directory
+- **Data Model**: See `DATA_MODEL.md`
 
 ---
 

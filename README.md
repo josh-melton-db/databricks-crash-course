@@ -2,7 +2,7 @@
 
 ## Overview
 
-A hands-on, three-day training program covering the full Databricks Data Intelligence Platform. Using a realistic IoT manufacturing dataset, participants will learn data engineering, analytics, dashboards, AI/ML, and platform operations.
+A hands-on, three-day training program covering the full Databricks Data Intelligence Platform. Using a realistic IoT manufacturing dataset, participants will learn data engineering, analytics, AI/BI, GenAI, and platform operations.
 
 **Dataset:** IoT sensor data from manufacturing equipment with dimensional models for factories, devices, and inspection records.
 
@@ -18,42 +18,43 @@ A hands-on, three-day training program covering the full Databricks Data Intelli
 
 | Time  | Session | Description | Notebook |
 |-------|---------|-------------|----------|
-| 8:30  | **Databricks Overview** | Platform navigation, data discovery with search | 1 Databricks Overview |
-| 9:30  | **Lakeflow Designer** | Point-and-click query building with AI | 2 Lakeflow Designer |
-| 10:30  | **Dashboards & Genie Overview** | Create dashboards and AI chat interfaces | 3 Dashboards and Genie Overview |
+| 8:30  | **Databricks Overview** | Platform navigation, Catalog Explorer, data discovery | 1 Databricks Overview |
+| 9:30  | **Lakeflow Designer** | Visual data prep flows backed by `*.designer.ipynb` notebooks | 2 Lakeflow Designer |
+| 10:30  | **Dashboards & Genie Overview** | AI/BI dashboards and Genie Agents / Genie One | 3 Dashboards and Genie Overview |
 | 12:00 | *Lunch* | | |
-| 1:00  | **Notebooks & Data Processing** | Python basics and PySpark data analysis | 4 Notebooks |
-| 2:00  | **Data Transformation** | Build ETL pipelines with medallion architecture | 5 Data Transformation |
-| 3:00  | **Orchestration** | Schedule and automate workflows | 6 Orchestration |
+| 1:00  | **Notebooks & Data Processing** | Python, PySpark, and Genie Code in notebooks | 4 Notebooks |
+| 2:00  | **Data Transformation** | Lakeflow Spark Declarative Pipelines (medallion) | 5 Data Transformation |
+| 3:00  | **Orchestration** | Lakeflow Jobs — schedule and automate workflows | 6 Orchestration |
 
 ### Day 2: Advanced Analytics & Machine Learning
 
 | Time  | Session | Description | Notebook |
 |-------|---------|-------------|----------|
-| 8:30  | **Semantic Modeling** | Create reusable metric definitions | 1 Semantic Modeling |
-| 10:00 | **Dashboards Deep Dive** | Advanced dashboard parameters and filters | 2 Dashboards Deep Dive |
-| 11:00 | **Genie Deep Dive** | Configure AI chat with custom context | 3 Genie Deep Dive |
+| 8:30  | **Semantic Modeling** | Unity Catalog metric views with agent metadata | 1 Semantic Modeling |
+| 10:00 | **Dashboards Deep Dive** | AI/BI parameters, filters, and publishing | 2 Dashboards Deep Dive |
+| 11:00 | **Genie Deep Dive** | Configure Genie Agents with instructions and benchmarks | 3 Genie Deep Dive |
 | 12:00 | *Lunch* | | |
-| 1:00  | **Agent Bricks** | Build GenAI applications with Knowledge Assistants and Genie | 4 Agent Bricks |
-| 2:00  | **MLflow and MLOps** | Model tracking and lifecycle management | 5 MLflow and MLops |
-| 3:00  | **ML and AI Inference** | Batch, streaming, and real-time predictions | 6 ML and AI Inference |
+| 1:00  | **Agent Bricks** | Knowledge Assistants and AI Functions | 4 Agent Bricks |
+| 2:00  | **MLflow and MLOps** | MLflow 3, UC Model Registry, and aliases | 5 MLflow and MLops |
+| 3:00  | **ML and AI Inference** | Batch, streaming, and serverless Model Serving | 6 ML and AI Inference |
 
 ### Day 3: Production & Operations
 
 | Time  | Session | Description | Notebook |
 |-------|---------|-------------|----------|
-| 8:30  | **EDA** | Exploratory data analysis patterns | 0 EDA |
-| 9:30  | **Apps** | Build and deploy Databricks Apps | 1 Apps |
-| 10:30 | **Performance Tuning** | SQL and table optimization with liquid clustering | 2 Performance Tuning |
-| 11:30 | **CI/CD and DevOps** | Version control and deployment basics | 3 CI_CD and DevOps |
+| 8:30  | **Apps** | Build and deploy Databricks Apps | 1 Apps |
+| 9:30  | **Performance Tuning** | SQL optimization, liquid clustering, predictive optimization | 2 Performance Tuning |
+| 10:30 | **CI/CD and DevOps** | Git folders and Declarative Automation Bundles | 3 CI_CD and DevOps |
+| 11:30 | **Monitor and Govern** | System tables, costs, and Unity Catalog governance | 4 Monitor and Govern |
 | 12:00 | *Lunch* | | |
-| 1:00  | **Monitor and Govern** | System tables, costs, and governance | 4 Monitor and Govern |
+| 1:00  | **Lab / Capstone** | Apply Day 1–3 skills to an end-to-end scenario | (open lab) |
 
 ## Project Structure
 
 ```
-iot_time_series_analysis/
+databricks-crash-course/
 ├── README.md                          # This file
+├── QUICKSTART.md                      # 5-minute setup guide
 ├── setup/                             # Run this first!
 │   ├── setup_and_run.py               # Creates all training resources
 │   ├── util/
@@ -77,23 +78,23 @@ iot_time_series_analysis/
 │   ├── 5 MLflow and MLops.ipynb
 │   └── 6 ML and AI Inference.ipynb
 ├── Day 3/                             # Production & Operations
-│   ├── 0 EDA.ipynb
 │   ├── 1 Apps.ipynb
 │   ├── 2 Performance Tuning.ipynb
 │   ├── 3 CI_CD and DevOps.ipynb
-│   └── 4 Monitor and Govern.ipynb
+│   ├── 4 Monitor and Govern.ipynb
+│   └── App/                           # Sample Databricks App
 ├── DATA_MODEL.md                      # Schema documentation
-└── SCHEMA_CHANGES.md                  # PK/FK relationships
+└── requirements.txt
 ```
 
-## Setup - Run This First! 🚀
+## Setup - Run This First!
 
 Before starting the training, run the setup to create your environment:
 
 1. Import `setup/setup_and_run.py` into Databricks workspace
-2. Attach to ML Runtime 14.3+ cluster with Unity Catalog enabled
+2. Attach to **serverless** compute (or ML Runtime 14.3+ with Unity Catalog if serverless is unavailable)
 3. Configure catalog/schema names (or use defaults)
-4. Click "Run All" (takes 3-5 minutes)
+4. Click "Run All" (takes 3–5 minutes)
 
 ### Resources Created
 
@@ -140,27 +141,26 @@ The training uses realistic IoT sensor data from manufacturing equipment (jet en
 
 ### Progressive Skill Building
 
-**Day 1** focuses on core analytics:
-- Discover data with search and Catalog Explorer
-- Build queries with UI tools (Lakeflow)
-- Create dashboards and AI chat interfaces
-- Learn Python basics and process data with notebooks
-- Build and orchestrate ETL pipelines
+**Day 1** focuses on core analytics and data engineering:
+- Discover data with Catalog Explorer and Genie Code
+- Build **visual data prep** flows in Lakeflow Designer (`*.designer.ipynb`)
+- Create AI/BI dashboards and chat with Genie One / Genie Agents
+- Process data with notebooks and Genie Code
+- Build Lakeflow Spark Declarative Pipelines
+- Orchestrate with Lakeflow Jobs (including Visual data prep tasks)
 
-**Day 2** advances to ML and analytics:
-- Semantic layers for metric reusability
-- Advanced dashboard features with parameters
-- Configure AI-powered chat with custom context
-- Build GenAI applications with Agent Bricks
-- Full ML lifecycle with MLflow and inference
+**Day 2** advances to the semantic layer, GenAI, and ML:
+- Unity Catalog semantics — metric views with agent metadata
+- Advanced AI/BI dashboard features
+- Configure Genie Agents with instructions, SQL examples, and benchmarks
+- Build GenAI apps with Agent Bricks and AI Functions
+- Full ML lifecycle with MLflow 3 and inference
 
 **Day 3** covers production operations:
-- Exploratory data analysis patterns
 - Build and deploy Databricks Apps
-- Performance optimization with liquid clustering
-- Version control and CI/CD basics
-- System monitoring with system tables
-- Cost analysis and governance policies
+- Performance optimization (liquid clustering, predictive optimization)
+- Version control and Declarative Automation Bundles (DABs)
+- System monitoring, cost analysis, and Unity Catalog governance
 
 ## Prerequisites
 
@@ -207,41 +207,41 @@ ORDER BY defect_rate_pct DESC;
 
 ## Key Technologies Covered
 
-- **Unity Catalog**: Data governance and access control
-- **Delta Lake**: ACID transactions and time travel
-- **Tempo**: Time series analysis at scale
-- **MLflow**: ML experiment tracking and model registry
-- **Lakeflow**: Visual ETL and workflow design
-- **Genie**: AI-powered data chat
-- **Agent Bricks**: GenAI application framework (Knowledge Assistants, Genie Spaces)
-- **Lakeview**: Dashboard and BI
-- **Workflows**: Job orchestration
+- **Unity Catalog**: Governance, access control, and semantics (metric views)
+- **Delta Lake**: ACID transactions, time travel, liquid clustering
+- **Lakeflow Designer**: Visual data prep flows backed by `*.designer.ipynb` notebooks
+- **Lakeflow Spark Declarative Pipelines**: Streaming tables, materialized views, expectations
+- **Lakeflow Jobs**: Multi-task orchestration (notebooks, pipelines, visual data prep)
+- **Declarative Automation Bundles (DABs)**: Source-controlled deploy of jobs and assets
+- **AI/BI Dashboards**: Interactive BI with parameters and filters
+- **Genie**: Genie One (consumers), Genie Agents (curated chat), Genie Code (developers)
+- **Agent Bricks**: Knowledge Assistants and related GenAI building blocks
+- **MLflow 3**: Experiment tracking, UC Model Registry, Model Serving
+- **Databricks Apps**: Deploy production web apps on the platform
 
 ## Daily Objectives
 
 ### Day 1 Objectives
-- Navigate Databricks workspace and discover data with search
-- Build queries visually with Lakeflow Designer
-- Create dashboards and chat with data using Genie
-- Learn Python basics and process data with notebooks
-- Build ETL pipelines for data transformation
-- Orchestrate and schedule automated workflows
+- Navigate Databricks and discover data with Catalog Explorer and Genie Code
+- Build visual data prep flows in Lakeflow Designer and understand `*.designer.ipynb`
+- Create AI/BI dashboards and explore Genie Agents / Genie One
+- Process data with notebooks (Python / PySpark)
+- Build ETL with Lakeflow Spark Declarative Pipelines
+- Orchestrate with Lakeflow Jobs (including Visual data prep tasks)
 
 ### Day 2 Objectives
-- Design semantic models with metric definitions
-- Build advanced dashboards with parameters and filters
-- Configure Genie with custom context and SQL examples
-- Build GenAI applications with Agent Bricks (Knowledge Assistants and Genie Spaces)
-- Track experiments and manage models with MLflow
-- Deploy models for batch, streaming, and real-time inference
+- Design Unity Catalog metric views with agent metadata (synonyms, formats, comments)
+- Build advanced AI/BI dashboards with parameters and filters
+- Configure Genie Agents with instructions, examples, and benchmarks
+- Build GenAI applications with Agent Bricks and AI Functions
+- Track experiments and manage models with MLflow 3
+- Deploy models for batch, streaming, and serverless real-time inference
 
 ### Day 3 Objectives
-- Perform exploratory data analysis
 - Build and deploy Databricks Apps
-- Optimize queries with liquid clustering and performance tuning
-- Implement version control and CI/CD basics
-- Monitor system health using system tables
-- Analyze and control costs
+- Optimize queries with liquid clustering and predictive optimization
+- Implement Git folders and Declarative Automation Bundles
+- Monitor system health and costs with system tables
 - Implement governance policies with Unity Catalog
 
 ## Support & Resources
@@ -259,13 +259,13 @@ ORDER BY defect_rate_pct DESC;
 - Try using `CATALOG = 'main'`
 
 **Issue: "Tempo import errors"**
-- Ensure using ML Runtime 14.3+
+- Prefer serverless; otherwise use ML Runtime 14.3+
 - Verify dbl-tempo is installed
 
 **Issue: "Setup takes too long"**
 - Reduce NUM_ROWS and NUM_DEVICES
-- Use larger cluster
+- Use larger compute if needed
 
 ---
 
-**Ready to begin?** Start with [setup/setup_and_run.py](setup/) to create your training environment! 🚀
+**Ready to begin?** Start with [setup/setup_and_run.py](setup/) to create your training environment!
